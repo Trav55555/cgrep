@@ -930,9 +930,13 @@ static int select_text(const Search *s, const char *name, CuStr text, CuStr hay,
             start = m;
             while (start > pos && text.ptr[start - 1] != '\n')
                 start--;
-            stop = m;
-            while (stop < text.len && text.ptr[stop] != '\n')
-                stop++;
+            /* A literal contains no LF. Skip its bytes and handle a match
+             * at the end of the line without a library call. */
+            stop = m + s->literal.text.len;
+            if (stop < text.len && text.ptr[stop] != '\n') {
+                nl = (const char *)memchr(text.ptr + stop, '\n', text.len - stop);
+                stop = nl == NULL ? text.len : (size_t)(nl - text.ptr);
+            }
         }
         if (s->invert ? start > pos : m != NO_MATCH) {
             matched = 1;

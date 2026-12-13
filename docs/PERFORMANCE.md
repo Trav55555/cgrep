@@ -7,6 +7,12 @@ Since the batched scheduler, the default worker count is one per online CPU
 (at most 32); see [the parallel design](PARALLEL-DESIGN.md) for the
 measurements that justified it. The sweeps below predate it.
 
+## Serial line printing, 2026-12-13
+
+[Line ending benchmarks](LINE-END-BENCHMARK.md) compare the bounded
+newline search with the old byte loop on two compilers. The biggest gains
+are on long matching lines with the literal near the start.
+
 ## Installed build: sweep of 2026-10-15
 
 The installed `7c775ea` build (SHA-256 `96699d9d…`, c-utils `2b1b488`) was
