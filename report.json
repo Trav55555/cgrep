@@ -5,85 +5,85 @@
   },
   "tools": {
     "cgrep": {
-      "version": "cgrep 0.1.0 (c706ac5, c-utils 9e8fc89)"
+      "version": "cgrep 0.1.0 (943988d, c-utils 9e8fc89)"
     },
     "rg": {
       "version": "ripgrep 15.2.0 (rev e89fff89ac)"
     }
   },
-  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
   "medians": {
     "wide-files-cgrep-single": {
-      "elapsed_ns": 123730279
+      "elapsed_ns": 48376037
     },
     "wide-files-rg-single": {
-      "elapsed_ns": 154858316
+      "elapsed_ns": 69467648
     },
     "wide-files-cgrep-default": {
-      "elapsed_ns": 57573934
+      "elapsed_ns": 29693906
     },
     "wide-files-rg-default": {
-      "elapsed_ns": 66205747
+      "elapsed_ns": 36689745
     },
     "wide-lines-cgrep-single": {
-      "elapsed_ns": 124711630
+      "elapsed_ns": 45703324
     },
     "wide-lines-rg-single": {
-      "elapsed_ns": 157801346
+      "elapsed_ns": 68478071
     },
     "wide-lines-cgrep-default": {
-      "elapsed_ns": 58408904
+      "elapsed_ns": 29310487
     },
     "wide-lines-rg-default": {
-      "elapsed_ns": 67776530
+      "elapsed_ns": 36675239
     },
     "manydirs-files-cgrep-single": {
-      "elapsed_ns": 68273248
+      "elapsed_ns": 23963485
     },
     "manydirs-files-rg-single": {
-      "elapsed_ns": 94913065
+      "elapsed_ns": 39023966
     },
     "manydirs-files-cgrep-default": {
-      "elapsed_ns": 29316171
+      "elapsed_ns": 13867267
     },
     "manydirs-files-rg-default": {
-      "elapsed_ns": 41271301
+      "elapsed_ns": 20579298
     },
     "manydirs-lines-cgrep-single": {
-      "elapsed_ns": 68228585
+      "elapsed_ns": 23838412
     },
     "manydirs-lines-rg-single": {
-      "elapsed_ns": 95575502
+      "elapsed_ns": 39333964
     },
     "manydirs-lines-cgrep-default": {
-      "elapsed_ns": 29136911
+      "elapsed_ns": 13962484
     },
     "manydirs-lines-rg-default": {
-      "elapsed_ns": 41320026
+      "elapsed_ns": 20485881
     },
     "mixed-files-cgrep-single": {
-      "elapsed_ns": 58206186
+      "elapsed_ns": 44412855
     },
     "mixed-files-rg-single": {
-      "elapsed_ns": 66128752
+      "elapsed_ns": 53788235
     },
     "mixed-files-cgrep-default": {
-      "elapsed_ns": 24639961
+      "elapsed_ns": 20395037
     },
     "mixed-files-rg-default": {
-      "elapsed_ns": 26837516
+      "elapsed_ns": 23512532
     },
     "mixed-lines-cgrep-single": {
-      "elapsed_ns": 59537141
+      "elapsed_ns": 45713694
     },
     "mixed-lines-rg-single": {
-      "elapsed_ns": 67892417
+      "elapsed_ns": 55683367
     },
     "mixed-lines-cgrep-default": {
-      "elapsed_ns": 25454511
+      "elapsed_ns": 20725910
     },
     "mixed-lines-rg-default": {
-      "elapsed_ns": 27727438
+      "elapsed_ns": 24573370
     }
   },
   "fixture": {
