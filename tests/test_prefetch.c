@@ -8,6 +8,7 @@
 #include <fcntl.h>
 #include <pthread.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
 
 /* Listing ahead (parallel.inc): every threaded walk must report exactly
@@ -16,6 +17,7 @@
 
 static pthread_t main_thread;
 static pthread_mutex_t counts = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t helper_listed;
 static int prefetch_starts;  /* prefetch thread start attempts */
 static int prefetch_fail_at; /* attempt that fails, 0 for none */
 static int walker_inits;     /* mutex/condition inits on the walker thread */
@@ -128,6 +130,7 @@ static void test_cond_destroy(CuCond *c)
 static int test_dir_open(CuDir *d, CuArena *a, const char *path)
 {
     int helper;
+    struct timespec deadline;
 
     helper = 0;
     if (!pthread_equal(pthread_self(), main_thread)) {
@@ -137,7 +140,20 @@ static int test_dir_open(CuDir *d, CuArena *a, const char *path)
             walker_known = 1;
         }
         helper = !pthread_equal(pthread_self(), walker_thread);
-        helper_lists += helper;
+        if (helper) {
+            helper_lists++;
+            if (helper_lists == 1)
+                assert(pthread_cond_signal(&helper_listed) == 0);
+        } else if (prefetch_starts >= 2 && prefetch_fail_at == 0 && helper_lists == 0) {
+            /* The walker claimed the first child before any helper ran.
+             * Other root children are still queued. Leave one for a helper
+             * even on a single CPU or with --max-depth=2. A broken queue
+             * must fail the test instead of hanging it. */
+            assert(clock_gettime(CLOCK_REALTIME, &deadline) == 0);
+            deadline.tv_sec += 5;
+            while (helper_lists == 0)
+                assert(pthread_cond_timedwait(&helper_listed, &counts, &deadline) == 0);
+        }
         assert(pthread_mutex_unlock(&counts) == 0);
     }
     if (helper && ((slow != NULL && strcmp(path, slow) == 0) ||
@@ -401,8 +417,10 @@ static void cleanup(void)
 int main(void)
 {
     main_thread = pthread_self();
+    assert(pthread_cond_init(&helper_listed, NULL) == 0);
     build();
     cases();
+    assert(pthread_cond_destroy(&helper_listed) == 0);
     cleanup();
     puts("test_prefetch: PASS");
     return 0;

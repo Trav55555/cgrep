@@ -45,7 +45,11 @@ prefetch scheduling test. The same assertion failed in a native build of
 both the unchanged baseline and candidate, with CPU affinity 0,6 and 0–11.
 On an instrumented baseline run for `--max-depth=2 -j2`, two helpers
 started but neither listed a directory before the walker took the work.
-The test and scheduler are unchanged. Full gate acceptance is outstanding.
+The test now waits for the first helper listing while siblings are still
+queued. The production scheduler is unchanged. With the original pins,
+`make check` passed, including TSan and 90.77% line coverage. Disabling
+helper work in a disposable copy failed the revised test at its five-second
+deadline. The timings above predate the test change.
 
 ## Replay
 
