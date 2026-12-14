@@ -2,12 +2,12 @@
   "schema": "cgrep.ci-dependencies/0",
   "c-utils": {
     "url": "https://git.traversannan.com/trav/c-utils.git",
-    "revision": "9e8fc89a731046aa6719d599d895a6340c66bb3e",
-    "tree": "a3b2ae739de945b2c50e8181447ed8f313c9c4b3"
+    "revision": "30ee0cbe2dc1521bb142877387db86d5f2926733",
+    "tree": "fdcdf99c9d33471d887c0925657c960f52357d1c"
   },
   "dependable-c-agent-toolchain": {
     "url": "https://git.traversannan.com/trav/dependable-c-agent-toolchain.git",
-    "revision": "c7f3f145b99cb04c53181022066251d81c3b7e2f",
-    "tree": "ef27852d4e64ef944cc80f0bf2c34efe18b1aaf2"
+    "revision": "2b2ab98a66d012a812c47938ef5d18a7ba91031d",
+    "tree": "0cff20622cbaea2ad1c3cd22baf1b24c73b4b610"
   }
 }
