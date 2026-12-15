@@ -20,3 +20,4 @@
 {"commit": "c706ac5444743c1c34d5b01325b4f261925f7be2", "run_id": "43545904026", "cgrep_vs_rg": "1.21x faster (geomean)"}
 {"commit": "943988dcb3141a475c6de7ae2673c5a0703515e8", "run_id": "49174408849", "cgrep_vs_rg": "1.29x faster (geomean)"}
 {"commit": "38b7ddd5885cc0f783954b1186fed4b8b33e9b45", "run_id": "49474351647", "cgrep_vs_rg": "1.27x faster (geomean)"}
+{"commit": "3412a9a882df6b68a0a1b2168a1c4c9ca099f4a2", "run_id": "49671404999", "cgrep_vs_rg": "1.22x faster (geomean)"}
