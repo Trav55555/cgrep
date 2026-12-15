@@ -20,7 +20,10 @@ static int fail_reserve_at;
 static int fail_close_at;
 static size_t read_limit;
 static char directory[400];
-static char output_text[16777232];
+#ifndef STREAM_CAPTURE_SIZE
+#define STREAM_CAPTURE_SIZE 16777232
+#endif
+static char output_text[STREAM_CAPTURE_SIZE];
 static char error_text[4096];
 
 static int stream_open(CuInput *in, const char *path)

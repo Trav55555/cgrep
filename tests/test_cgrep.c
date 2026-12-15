@@ -477,7 +477,7 @@ static void test_staged_output(void)
     in_len = 0;
     ex_len = 0;
     line = 0;
-    for (body = 245; body <= 263; body = body == 262 ? 600 : body + 1) {
+    for (body = 245; ; body = body == 262 ? 600 : body + 1) {
         line++;
         ex_len += (size_t)sprintf(expected + ex_len, "%lu:", line);
         memcpy(input + in_len, "alpha", 5);
@@ -584,7 +584,7 @@ static void test_long_names(void)
     assert(run(input, 1, depth_missing) == 2);
 }
 
-int main(void)
+static void init_dir(void)
 {
     const char *tmp;
 
@@ -593,6 +593,11 @@ int main(void)
         tmp = "/tmp";
     assert(strlen(tmp) < sizeof dir);
     strcpy(dir, tmp);
+}
+
+int main(void)
+{
+    init_dir();
     test_one_file();
     test_several_files_and_numbers();
     test_literal_path_prefixes();
@@ -602,15 +607,12 @@ int main(void)
     test_lines();
     test_stdin();
 #ifndef __cerb__
-    /* Under Cerberus this runs in sem_edges.c. */
+    /* Cerberus runs these groups in sem_names, sem_options, sem_words,
+     * sem_flags and sem_edges. Keep the full native sequence here. */
     test_long_names();
-#endif
     test_usage();
     test_version();
     test_new_options();
-#ifndef __cerb__
-    /* Under Cerberus the next three run in sem_flags.c and the last three
-     * in sem_edges.c, each file within its own time limit. */
     test_staged_output();
     test_selection_flags();
     test_case_and_words();

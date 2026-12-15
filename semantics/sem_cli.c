@@ -1,4 +1,4 @@
-/* The existing CLI suite is small enough to run in full on Cerberus. */
+/* Core CLI cases. See tests/test_cgrep.c for the other Cerberus groups. */
 int cgrep_native_cli_suite(void);
 #define main cgrep_native_cli_suite
 #include "../tests/test_cgrep.c"

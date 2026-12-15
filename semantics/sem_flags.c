@@ -1,6 +1,4 @@
-/* The CLI suite's output-staging, selection-flag, case and word cases,
- * which do not fit sem_cli's Cerberus time limit together with the rest
- * of the suite. */
+/* CLI cases grouped to fit the per-harness Cerberus time limit. */
 int cgrep_native_cli_suite(void);
 #define main cgrep_native_cli_suite
 #include "../tests/test_cgrep.c"
@@ -8,16 +6,8 @@ int cgrep_native_cli_suite(void);
 
 int main(void)
 {
-    const char *tmp;
-
-    tmp = getenv("TMPDIR");
-    if (tmp == NULL || tmp[0] == '\0')
-        tmp = "/tmp";
-    assert(strlen(tmp) < sizeof dir);
-    strcpy(dir, tmp);
-    test_staged_output();
+    init_dir();
     test_selection_flags();
-    test_case_and_words();
     printf("sem_flags: PASS\n");
     return 0;
 }

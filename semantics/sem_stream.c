@@ -1,6 +1,9 @@
 /* Reuse the real CLI/fault-injection seam. Payloads have at most 24 bytes;
  * production chunk and line-limit constants are not replaced. */
 int cgrep_native_stream_suite(void);
+/* Two 512-byte paths plus prefixes and payloads fit here. capture()
+ * requires EOF, so a future larger fixture cannot silently truncate. */
+#define STREAM_CAPTURE_SIZE 2048
 #define main cgrep_native_stream_suite
 #include "../tests/test_stream.c"
 #undef main

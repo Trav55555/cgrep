@@ -20,22 +20,22 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 cutils = args.cutils.resolve()
 resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-rejection = re.compile(r"undefined behaviour|assert\(\) failure", re.I)
+rejection = re.compile(r"assert\(\) failure", re.I)
 errors = re.compile(r"undefined behaviour|STATIC ERROR|OTHER ERROR|^ERROR:|internal error", re.I | re.M)
 
 
 def exercise(project, name, negative):
     source = project / "semantics" / (name + ".c")
     binary = project / name
-    includes = ["-I" + str(project / "include"), "-I" + str(cutils / "include")]
+    includes = ["-D_GNU_SOURCE", "-I" + str(project / "include"), "-I" + str(cutils / "include")]
     sources = list((project / "src").glob("*.c")) + list((cutils / "src").glob("*.c"))
     subprocess.run([os.environ.get("CC", "cc"), "-std=c89", "-pedantic-errors", "-Wall",
                     "-Wextra", "-Werror", *includes, "-o", str(binary), str(source),
-                    *map(str, sources)], check=True, timeout=60, capture_output=True)
+                    *map(str, sources)], check=True, timeout=60)
     native_env = dict(os.environ, TMPDIR=str(project))
     native = subprocess.run([str(binary)], env=native_env, capture_output=True, timeout=30)
     if negative:
-        assert native.returncode == -6, (name, native.returncode, native.stderr)
+        assert native.returncode == -6 and b"Assertion" in native.stderr, (name, native.returncode, native.stderr)
     else:
         assert native.returncode == 0 and (name + ": PASS").encode() in native.stdout
     model_env = dict(os.environ)
@@ -44,9 +44,12 @@ def exercise(project, name, negative):
                             *map(str, sources)], env=model_env, capture_output=True, timeout=180)
     output = (model.stdout + model.stderr).decode(errors="replace")
     if negative:
-        assert rejection.search(output), (name, model.returncode, output)
+        # Cerberus reports an assertion as a STATIC ERROR on its own line.
+        other = "\n".join(line for line in output.splitlines() if not rejection.search(line))
+        assert rejection.search(output) and not errors.search(other), (name, model.returncode, output)
     else:
-        assert model.returncode == 0 and not errors.search(output) and name + ": PASS" in output
+        assert model.returncode == 0 and not errors.search(output) and not rejection.search(output)
+        assert name + ": PASS" in output
     print(name, "compiled mutant rejected natively and by Cerberus" if negative else "baseline PASS",
           flush=True)
 

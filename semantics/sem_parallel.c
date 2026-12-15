@@ -10,6 +10,6 @@ int main(void)
 
     result = portable_parallel_cases(1, NULL);
     assert(result == 0);
-    puts("sem_parallel: PASS (portable writer and options; native workers not interpreted)");
+    printf("sem_parallel: PASS (portable writer and options; native workers not interpreted)\n");
     return result;
 }
